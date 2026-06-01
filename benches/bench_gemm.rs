@@ -14,6 +14,9 @@ fn criterion_benchmark(c: &mut Criterion) {
     c.bench_function("gemm 100x100", |b| {
         b.iter(|| gemm_benchmark(black_box(100)))
     });
+    c.bench_function("gemm 1000x1000", |b| {
+        b.iter(|| gemm_benchmark(black_box(1000)))
+    });
 }
 
 criterion_group!(benches, criterion_benchmark);
